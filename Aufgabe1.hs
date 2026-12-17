@@ -1,3 +1,5 @@
+module Aufgabe1 where
+
 import Data.List
 
 -- binomial coefficient
@@ -27,7 +29,7 @@ shrink _ xs = xs
 stretch :: Char -> Integer -> String -> String
 stretch c n (x:xs) 
   -- replace the char to stretch by n times that char
-  | c == x    = genericTake n $ repeat c ++ stretch c n xs
+  | c == x    = genericTake n (repeat c) ++ stretch c n xs
   | otherwise = x : stretch c n xs
 stretch _ _ xs = xs
 
